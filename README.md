@@ -1,6 +1,6 @@
 # TigerBeetle Scalability Analysis Project
 
-This repository contains a comprehensive analysis of TigerBeetle's scalability characteristics using the Universal Scalability Law (USL). The project includes benchmark scripts, performance measurements and USL analysis tools.
+This repository contains a comprehensive analysis of TigerBeetle's scalability characteristics using the Universal Scalability Law (USL) and a Fractional Factorial Design experiment. The project includes benchmark scripts, performance measurements and analysis tools.
 
 ## Repository Structure
 
@@ -8,11 +8,11 @@ This repository contains a comprehensive analysis of TigerBeetle's scalability c
 
 #### Benchmark Scripts and Analysis
 - **`num_replicas_benchmark.sh`** - Replica scaling benchmark script (1-6 replicas)
-- **`usl_plotting.py`** - Universal Scalability Law analysis for replica scaling data
-
-#### Performance Results
-- **`replica_scaling_results_summary.txt`** - Replica scaling benchmark results (1-6 replicas)
-- **`tigerbeetle_replica_scaling_usl_analysis.png`** - USL analysis visualization
+- **`tigerbeetle_usl_analysis.R`** - Universal Scalability Law analysis for replica scaling data
+- **`replicasDeployment.sh`** - Fractional Fatorial Design script in Google Cloud (3 replicas)
+- **`coreFamilyScalability.sh`** - Core Family analysis script in Google Cloud (3 replicas)
+- **`coreAnalysis.py`** - Core Family analysis
+- **`ExperimentsAnalysis.py`** - Fractional Fatorial Design analysis
 
 ## Quick Demo: Running TigerBeetle with Multiple Clients and Servers
 
@@ -116,6 +116,12 @@ zig build -Drelease
 chmod +x num_replicas_benchmark.sh
 # To run our benchmark execute the following command
 ./num_replicas_benchmark.sh
+
+# To run the experiments of the fractional factorial design in google cloud execute the following script
+./replicasDeployment.sh
+
+# To run the experiments for core family analysis in google cloud execute the following script
+./coreFamilyScalability.sh
 ```
 
 ### Analyzing Results
@@ -123,5 +129,7 @@ chmod +x num_replicas_benchmark.sh
 # View existing results
 cat replica_scaling_results_summary.txt
 # USL analysis
-python3 usl_plotting.py
+Rscript tigerbeetle_usl_analysis.R
+# Core Family analysis
+python3 coreAnalysis.py
 ```
